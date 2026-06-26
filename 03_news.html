@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 뉴스</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@latest/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:transparent!important;}body{font-family:'Pretendard',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+:root{--red:#FF385C;--red-d:#D42B47;--navy:#1B3A6B;--navy-d:#0D2450;--navy-l:#2952A3;--bg:#fff;--bg2:#F6F7F9;--bg3:#EEEEF0;--t1:#1a1a1a;--t2:#4a4f59;--t3:#999;--border:#E5E7EC;--dark:#1C1C1E;}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1C1E;--bg2:#2C2C2E;--bg3:#3A3A3C;--t1:#F2F2F7;--t2:#AEAEB2;--t3:#636366;--border:#38383A;}}
+
+.sec-banner{display:flex;align-items:center;gap:10px;background:var(--dark);padding:14px 22px;border-radius:14px 14px 0 0;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:dot-pulse 1.8s ease-in-out infinite;}
+.lbl{font-size:18px;font-weight:900;color:var(--red);}
+.div{width:1px;height:17px;background:rgba(255,255,255,.2);margin:0 2px;}
+.ttl{font-size:15px;font-weight:700;color:#fff;}
+
+.card{background:var(--bg2);border-radius:0 0 14px 14px;border:1px solid var(--border);border-top:none;padding:20px 20px 16px;}
+
+/* 헤더 영역 */
+.ic-hd{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px;}
+.ic-box{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-l));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(27,58,107,.4);}
+.ic-lbl{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.06em;margin-bottom:4px;}
+.ic-ttl{font-size:14px;font-weight:600;color:var(--t1);line-height:1.65;}
+.ic-ttl span{color:var(--navy-l);font-weight:700;}
+
+/* 메인 프로모션 카드 */
+.promo-card{
+  background:linear-gradient(135deg,#0D2450 0%,#1B3A6B 50%,#1a2980 100%);
+  border-radius:14px;padding:22px 20px;position:relative;overflow:hidden;
+}
+/* 배경 장식 - 풍선 반영 */
+.promo-card::before{
+  content:'🎈';position:absolute;top:10px;right:16px;
+  font-size:52px;opacity:.18;transform:rotate(12deg);
+  line-height:1;pointer-events:none;
+}
+.promo-card::after{
+  content:'🎈';position:absolute;bottom:8px;right:60px;
+  font-size:34px;opacity:.12;transform:rotate(-8deg);
+  line-height:1;pointer-events:none;
+}
+
+/* 카드 레이아웃 */
+.promo-inner{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+.promo-left{flex:1;min-width:0;}
+.promo-right{flex-shrink:0;}
+
+/* 태그 */
+.promo-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,107,53,.25);border:1px solid rgba(255,107,53,.5);color:#FF8C5A;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.04em;}
+.promo-tag-dot{width:5px;height:5px;border-radius:50%;background:#FF8C5A;animation:dot-pulse 1.5s ease-in-out infinite;}
+
+/* 메인 텍스트 */
+.promo-title{font-size:22px;font-weight:900;color:#fff;line-height:1.3;margin-bottom:10px;letter-spacing:-.02em;}
+.promo-title em{font-style:normal;color:#FFD700;font-size:26px;}
+
+/* 날짜/기간 뱃지 */
+.promo-date-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.promo-date-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:8px;}
+.promo-date-chip span{font-size:12px;}
+
+/* 풍선 배지 */
+.promo-badge{
+  width:76px;height:86px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.32) 14%, transparent 42%),
+    linear-gradient(145deg,#4A7FE0,#2952A3 55%,#1B3A6B);
+  border:2.5px solid rgba(255,255,255,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;
+  box-shadow:0 8px 22px rgba(13,36,80,.7), inset 0 -4px 8px rgba(0,0,0,.2);
+  position:relative;
+  margin-bottom:18px;
+}
+/* 풍선 매듭 */
+.promo-badge::before{
+  content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:9px solid #1B3A6B;
+}
+/* 풍선 실 */
+.promo-badge::after{
+  content:'';position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);
+  width:1.5px;height:12px;
+  background:rgba(255,255,255,.4);border-radius:1px;
+}
+.promo-badge-num{font-size:24px;font-weight:900;color:#FFD700;line-height:1;letter-spacing:-.02em;}
+.promo-badge-txt{font-size:9px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.1em;line-height:1.3;}
+
+/* CTA */
+.cta-row{display:flex;align-items:center;justify-content:flex-end;margin-top:14px;}
+.cta-btn{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;transition:background .2s,transform .15s;white-space:nowrap;}
+.cta-btn:hover{background:var(--red-d);transform:translateY(-1px);}
+.play{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:9px;}
+
+@media(max-width:480px){.promo-title{font-size:18px;}.promo-title em{font-size:22px;}.promo-badge{width:64px;height:72px;}.promo-badge-num{font-size:20px;}}
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:.15}}
+@media(prefers-color-scheme:dark){.sec-banner{border:1px solid rgba(255,255,255,.1);border-bottom:none;background:#111;}.card{border-color:rgba(255,255,255,.08);}}
+</style>
+</head><body>
+
+<div class="sec-banner"><span class="dot"></span><span class="lbl">News</span><span class="div"></span><span class="ttl">놓치면 안 될 소식</span></div>
+<div class="card">
+
+  <!-- 헤더 -->
+  <div class="ic-hd">
+    <div class="ic-box">🎊</div>
+    <div>
+      <div class="ic-lbl">● 프로모션 안내</div>
+      <div class="ic-ttl">성황리에 진행 중인 에이블리 썸머블프 기간에 맞춰 <span>최대 70% 페이백 프로모션</span>을 준비했습니다.<br>7월 1일부터 시작되니, 놓치지 않도록 미리 캠페인을 세팅해보세요.</div>
+    </div>
+  </div>
+
+  <!-- 프로모션 카드 -->
+  <div class="promo-card">
+    <div class="promo-inner">
+      <div class="promo-left">
+        <div class="promo-title" style="margin-top:10px;">썸머블프 페이백 대축제<br>최대 <em>70%</em> 페이백!</div>
+        <div class="promo-date-row">
+          <div class="promo-date-chip"><span>🗓</span> 7월 1일 ~ 7월 7일</div>
+        </div>
+      </div>
+      <div class="promo-right">
+        <div class="promo-badge">
+          <span class="promo-badge-num">70%</span>
+          <span class="promo-badge-txt">PAYBACK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <a class="cta-btn" href="https://www.ablyads.com/summerpaybackfestival" target="_blank">프로모션 자세히보기 <span class="play">▶</span></a>
+  </div>
+</div>
+
+<script>
+function sendHeight(){
+  const h=document.body.scrollHeight;
+  window.parent.postMessage({type:'setHeight',height:h},'*');
+  window.parent.postMessage(JSON.stringify({id:'notion-embed',height:h}),'*');
+}
+window.addEventListener('load',sendHeight);
+window.addEventListener('resize',sendHeight);
+new ResizeObserver(sendHeight).observe(document.body);
+</script>
+</body></html>
